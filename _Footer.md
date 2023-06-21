@@ -1,6 +1,7 @@
 ![011 04_GEOLO_FullColor_RGB](https://user-images.githubusercontent.com/46536937/212421058-34e1e085-575f-4dc1-862f-415ecb48e7a8.png)
 
 # Quick Start Instructions:
+## Gather Files
 First, collect the files you will need to process all the data
 |File                       |Category|Preferred Format|Function used to read|Description|
 |---------------------------|--------|----------------|---------------------|-----------|
@@ -17,3 +18,19 @@ First, collect the files you will need to process all the data
 |Study area                |Boundaries|{geospatial file}|geopandas.read_file()|Geospatial polygon file able to be read by geopandas delineating the area of interest. If not specified, will use the bounding box of the input well dataset|
 
 *, †, and ‡ indicate data that can be read in separately, or from the same file
+
+## Decide parameters
+Using the w4h.run() function allows most of the steps to be automated. However, you will still need to input parameters. All parameters for all modules and functions are unique (some functions require the same input parameters as others, so the parameter names may overlap in that case). Because they are unique, you can input any parameter into the w4h.run() function, and it will be used in the proper function.
+
+See the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for more information on possible parameters.
+
+## Call function
+When you call the w4h.run() function, the following functions are called, in order:
+> ***Note***: there is sometimes a few lines of code between functions, and there are several lines of code at the beginning to setup everything. See source code in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for the w4h.run() function for more info.
+* w4h.filesetup()
+* ...
+
+## View data
+
+
+## Export data
