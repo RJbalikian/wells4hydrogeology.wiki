@@ -1,4 +1,4 @@
-> All information about the functions, their parameters, and their purpose (including source code) is located in the [API Documentation] (https://rjbalikian.github.io/wells4hydrogeology/main.html).
+> All information about the functions, their parameters, and their purpose (including source code) is located in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html).
 # Quick Start Instructions:
 ## Gather Files
 First, collect the files you will need to process all the data
