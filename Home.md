@@ -42,4 +42,4 @@ When you call the w4h.run() function, the workflow of how functions and their pa
                 log=False,
                 )
 
-> ***Note***: there is sometimes a few lines of code between functions, and there are several lines of code at the beginning to setup everything. See source code in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for the w4h.run() function for more info.
+> ***Note***: in the w4h.run() function there are sometimes a few lines of code between functions, and there are several lines of code at the beginning to setup everything. See source code in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for the w4h.run() function for more info.
