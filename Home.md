@@ -25,5 +25,21 @@ Using the w4h.run() function allows most of the steps to be automated. However, 
 See the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for more information on possible parameters.
 
 ## Call function
-When you call the w4h.run() function, the workflow of how functions and their parameters are called is laid out in detail and in order [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters).
+When you call the w4h.run() function, the workflow of how functions and their parameters are called is laid out in detail and in order [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters). An example is included below:
+
+`w4h.run(well_data=dataDir,
+        well_data_cols=None, 
+        well_metadata=None, 
+        well_metadata_cols=None, 
+        layers=9,
+        description_col='FORMATION', top_col='TOP', bottom_col='BOTTOM', depth_type='depth',
+        study_area=studyAreaPath, xcol='LONGITUDE', ycol='LATITUDE', zcol='ELEVATION', idcol='API_NUMBER', output_crs='EPSG:4269',
+        surf_elev_file=surfaceElevPath, bedrock_elev_file=bedrockElevPath, model_grid=modelGridPath,
+        lith_dict=specDictPath, lith_dict_start=startDictPath, lith_dict_wildcard=None,
+        target_dict=targetPath,
+        export_dir=procDir,
+        verbose=True,
+        log=False,
+        )`
+
 > ***Note***: there is sometimes a few lines of code between functions, and there are several lines of code at the beginning to setup everything. See source code in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for the w4h.run() function for more info.
