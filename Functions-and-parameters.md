@@ -5,13 +5,13 @@ For w4h.run(), parameters with a double asterisk (**) are required (though may h
 
 # Workflow
 ## file_setup()
-w4h.file_setup() may run without a metadata 
     w4h.file_setup(
-            **well_data: str or pathlib.PurePath(),
-            **metadata: str, pathlib.PurePath(), or None = None,
-            *data_filename: str = '*ISGS_DOWNHOLE_DATA*.txt',
-            *metadata_filename: str = '*ISGS_HEADER*.txt',
-            *log_dir: str, pathlib.PurePath(), or None = None,
-            )
+        **well_data: str or pathlib.PurePath(),
+        **metadata: str, pathlib.PurePath(), or None = None,
+        *data_filename: str = '*ISGS_DOWNHOLE_DATA*.txt',
+        *metadata_filename: str = '*ISGS_HEADER*.txt',
+        *log_dir: str, pathlib.PurePath(), or None = None,
+        )
 
+## read_raw_txt()
     read_raw_txt(data_filepath, metadata_filepath, data_cols=None, metadata_cols=None, xcol='LONGITUDE', ycol='LATITUDE', id_col='API_NUMBER', encoding='latin-1', verbose=False, log=False)
