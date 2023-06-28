@@ -14,4 +14,26 @@ For w4h.run(), parameters with a double asterisk (**) are required (though may h
         )
 
 ## read_raw_txt()
-    read_raw_txt(data_filepath, metadata_filepath, data_cols=None, metadata_cols=None, xcol='LONGITUDE', ycol='LATITUDE', id_col='API_NUMBER', encoding='latin-1', verbose=False, log=False)
+    w4h.read_raw_txt(
+        +data_filepath, 
+        +metadata_filepath, 
+        *data_cols=None, 
+        *metadata_cols=None, 
+        *xcol='LONGITUDE', 
+        *ycol='LATITUDE', 
+        *id_col='API_NUMBER', 
+        *encoding='latin-1'
+        )
+
+## define_dtypes()
+    w4h.define_dtypes(
+        *undefined_df: pd.DataFrame,
+        *datatypes: dict, str, pathlib.PurePath, or None = None
+        )
+NOTE: define_dtypes() is repeated for both the well_data and well_metadata file, so this should be one file or dictionary containing datatypes for both datasets
+
+## read_study_area()
+    w4h.read_study_area(
+        *study_area_path: str or pathlib.Path
+        *study_area_crs: str = 'EPSG:4269',
+        )
