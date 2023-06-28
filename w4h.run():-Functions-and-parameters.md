@@ -1,9 +1,9 @@
-# Functions and Parameters
+# Functions and Parameters of w4h.run()
 The following functions and parameters are used in the w4h.run() workflow. These are also independent functions that can be run by themselves.
 
 For w4h.run(), parameters with an asterisk (*) are required (see [here](https://rjbalikian.github.io/wells4hydrogeology/core.html) for more details), parameters with no asterisk can optionally be specified and will be used in w4h.run() if specified. Parameters with a plus sign (+) next to them are read in using the outputs from functions run previously in w4h.run(). The order of the functions here generally follows the order of the w4h.run() workflow
 
-# Workflow
+# Input 
 ## file_setup()    
     w4h.file_setup(
        *well_data: str or pathlib.PurePath(),
