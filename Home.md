@@ -1,3 +1,4 @@
+# Wells 4 Hydrogeology (w4H) Wiki
 > All information about the functions, their parameters, and their purpose (including source code) is located in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html).
 # Quick Start Instructions:
 ## Gather Files
