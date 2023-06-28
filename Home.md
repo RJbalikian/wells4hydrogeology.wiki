@@ -24,5 +24,5 @@ Using the w4h.run() function allows most of the steps to be automated. However, 
 See the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for more information on possible parameters.
 
 ## Call function
-When you call the w4h.run() function, the following functions are called, in order:
+When you call the w4h.run() function, the workflow of how functions and their parameters are called is laid out in detail and in order [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters).
 > ***Note***: there is sometimes a few lines of code between functions, and there are several lines of code at the beginning to setup everything. See source code in the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for the w4h.run() function for more info.
