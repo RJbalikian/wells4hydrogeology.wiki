@@ -30,7 +30,7 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
       +*undefined_df: pd.DataFrame,
         datatypes: dict, str, pathlib.PurePath, or None = None
         )
-NOTE: define_dtypes() is repeated for both the well_data and well_metadata file, so this should be one file or dictionary containing datatypes for both datasets
+> NOTE: define_dtypes() is repeated for both the well_data and well_metadata file, so this should be one file or dictionary containing datatypes for both datasets
 
 ## read_study_area()
     w4h.read_study_area(
@@ -49,7 +49,7 @@ NOTE: define_dtypes() is repeated for both the well_data and well_metadata file,
         grid_crs: Any | None = None,
         **kwargs: Any
         )
-NOTE: read_grid() is used for the model grid, surface elevation, and bedrock elevation
+> NOTE: read_grid() is used for the model grid, surface elevation, and bedrock elevation
 
 ## coords2geometry()
     w4h.coords2geometry(    
@@ -85,10 +85,10 @@ NOTE: read_grid() is used for the model grid, surface elevation, and bedrock ele
 
 ## read_dictionary_terms()
     w4h.read_dictionary_terms
-NOTE: w4h.read_dictionary_terms() is run three times:
-- once for exact terms,
-- once for starting terms, and
-- once for wildcard terms
+> NOTE: w4h.read_dictionary_terms() is run three times:
+> - once for exact terms,
+> - once for starting terms, and
+> - once for wildcard terms
 
 ## specific_define()
     w4h.specific_define()
@@ -126,11 +126,11 @@ NOTE: w4h.read_dictionary_terms() is run three times:
 
 ## sample_raster_points()
     w4h.sample_raster_points
-NOTE: sample_raster_points() is run 4 times to sample:
-- The bedrock grid
-- The surface grid
-- The derived drift thickness grid
-- The derived layer thigkness grid
+> NOTE: sample_raster_points() is run 4 times to sample:
+> - The bedrock grid
+> - The surface grid
+> - The derived drift thickness grid
+> - The derived layer thigkness grid
 
 
 # Model Layer Calculations
@@ -146,4 +146,4 @@ NOTE: sample_raster_points() is run 4 times to sample:
 ## export_grids()
     w4h.export_grids
 
-NOTE: the w4h.run() function returns a tuple (point_data, grid_data)
+> NOTE: the w4h.run() function returns a tuple (point_data, grid_data)
