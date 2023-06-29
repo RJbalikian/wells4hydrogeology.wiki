@@ -91,9 +91,9 @@ The study area is read in using the [geopandas](https://geopandas.org/en/stable/
 
 This will be converted to the Coordinate Reference System (CRS) of your choosing using [geopandas.GeoDataFrame.to_crs()](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_crs.html), which uses any CRS format accepted by [pyproj](https://pyproj4.github.io/pyproj/stable/api/crs/crs.html#pyproj.crs.CRS.from_user_input).
 
-`import geopandas as gpd
-`study_area = gpd.read_file(study_area_filepath)
-`studyAreaIN.to_crs(study_area_crs, inplace=True)
+`import geopandas as gpd`
+`study_area = gpd.read_file(study_area_filepath)`
+`studyAreaIN.to_crs(study_area_crs, inplace=True)`
 
 # Dictionary Files
 
