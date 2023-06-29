@@ -1,3 +1,4 @@
+> NOTE: Some of the information in this page is also summarized [here](https://github.com/RJbalikian/wells4hydrogeology/wiki#gather-files)
 For each of the input files, the following formatting should be taken into consideration:
 
 # Well Data
@@ -75,6 +76,15 @@ Data (i.e., the descriptions for each well interval) and metadata (the well loca
 * ...: other potential columns (as desired, not needed)
 
 # Raster/Grid Files
+The following rasters files/grids are needed for this package:
+* Surface Elevation: The surface elevation in the area of interest
+* Bedrock Elevation: The bedrock elevation in the area of interest
+* Model Grid: A grid (can be empty) with the CRS, node/cell size, and node/cell locations that the other data will be aligned with.
+    * This can be one of the other rasters above, or it can be its own grid/raster, or the parameters can be specified and the grid can be created 
+    * This should align with a grid being used in MODFLOW or other modeling software, if that is the purpose of using this package
+
+## Raster/grid formats:
+Data is read in using the [rioxarray.open_rasterio()](https://corteva.github.io/rioxarray/html/rioxarray.html#rioxarray-open-rasterio) function, which uses [rasterio.open()](https://rasterio.readthedocs.io/en/stable/api/rasterio.html#rasterio.open) to open a raster file as a xarray.DataSet or xarray.DataArray (or a list of xarray.Datasets, see [rasterio.open()](https://rasterio.readthedocs.io/en/stable/api/rasterio.html#rasterio.open)). rasterio in turn uses GDAL, which claims to support the file formats listed [here](https://gdal.org/drivers/raster/index.html).
 
 # Study Area Files
 
