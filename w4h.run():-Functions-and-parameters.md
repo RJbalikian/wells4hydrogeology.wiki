@@ -2,10 +2,11 @@
 The following functions and parameters are used in the w4h.run() workflow. These are also independent functions that can be run by themselves.
 
 For w4h.run(), parameters with an asterisk (*) are required (see [here](https://rjbalikian.github.io/wells4hydrogeology/core.html) for more details), parameters with no asterisk can optionally be specified and will be used in w4h.run() if specified. Parameters with a plus sign (+) next to them are read in using the outputs from functions run previously in w4h.run(). The order of the functions here generally follows the order of the w4h.run() workflow
+
 # Workflow
 
-# Read Data Inputs
-## file_setup()
+## Read Data Inputs
+#### file_setup()
 file_setup() takes the inputs for the data files, checks the filepaths, and can get the most recent version of a file if multiple are located in a directory (if directory is specified)
     w4h.file_setup(
        *well_data: str or pathlib.PurePath(),
@@ -15,7 +16,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         log_dir: str, pathlib.PurePath(), or None = None,
         )
 
-## read_raw_txt()
+#### read_raw_txt()
     w4h.read_raw_txt(
        +data_filepath, 
        +metadata_filepath, 
@@ -27,7 +28,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         encoding='latin-1'
         )
 
-## define_dtypes()
+#### define_dtypes()
     w4h.define_dtypes(
       +*undefined_df: pd.DataFrame,
         datatypes: dict, str, pathlib.PurePath, or None = None,
@@ -35,14 +36,14 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         )
 > NOTE: define_dtypes() is repeated for both the well_data and well_metadata file, so this should be one file or dictionary containing datatypes for both datasets
 
-## read_study_area()
+#### read_study_area()
     w4h.read_study_area(
         study_area_path: str or pathlib.Path
         study_area_crs: str = 'EPSG:4269',
         ...
         )
 
-## read_grid()
+#### read_grid()
     w4h.read_grid(
        *grid_path: None,
         grid_type: str = 'model',
@@ -56,7 +57,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         )
 > NOTE: read_grid() is used for the model grid, surface elevation, and bedrock elevation
 
-## coords2geometry()
+#### coords2geometry()
     w4h.coords2geometry(    
        +df_no_geometry: pandas.DataFrame = metadata or well_data,
         xcol: str = 'LONGITUDE',
@@ -66,7 +67,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         use_z: bool = False
         ...
         )
-## clip_gdf2study_area()
+#### clip_gdf2study_area()
     w4h.clip_gdf2study_area(
        +study_area: Any,
        +gdf: Any,
@@ -74,15 +75,15 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
     
-# Clean Data
-## remove_nonlocated()
+## Clean Data
+#### remove_nonlocated()
     w4h.remove_nonlocated(
        +df: Any,
        +metadata_df: Any,
        ...
         )
     
-## remove_no_topo()
+#### remove_no_topo()
     w4h.remove_no_topo(
         +df: Any,
         zcol: str = 'ELEV_FT',
@@ -90,7 +91,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## remove_no_depth()
+#### remove_no_depth()
     w4h.remove_no_depth(
        +df: Any,
         top_col: str = 'TOP',
@@ -99,7 +100,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## remove_bad_depth()
+#### remove_bad_depth()
     w4h.remove_bad_depth(
        +df: Any,
         top_col: str = 'TOP',
@@ -108,7 +109,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
     
-## remove_no_formation()
+#### remove_no_formation()
     w4h.remove_no_formation(
        +df: Any,
         description_col: str = 'FORMATION',
@@ -116,8 +117,8 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-# Classify Data
-## get_search_terms()
+## Classify Data
+#### get_search_terms()
     w4h.get_search_terms(
        *spec_path: str = str(repoDir) + '/resources/',
         spec_glob_pattern: str = '*SearchTerms-Specific*',
@@ -128,14 +129,14 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## read_dictionary_terms()
+#### read_dictionary_terms()
     w4h.read_dictionary_terms
 > NOTE: w4h.read_dictionary_terms() is run three times:
 > - once for exact terms,
 > - once for starting terms, and
 > - once for wildcard terms
 
-## specific_define()
+#### specific_define()
     w4h.specific_define(
    +df: Any,
    +terms_df: Any,
@@ -144,7 +145,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
     ...
     )
 
-## start_define()
+#### start_define()
     w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
     w4h.start_define(
        +df: Any,
@@ -155,7 +156,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         )
     w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
-## wildcard_define()
+#### wildcard_define()
     w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
     w4h.wildcard_define(
        +df: Any,
@@ -166,7 +167,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         )
     w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
-## depth_define()
+#### depth_define()
     w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
     w4h.depth_define(
        +dfIN: Any,
@@ -176,13 +177,13 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         )
     w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
-## fill_unclassified()
+#### fill_unclassified()
     w4h.fill_unclassified(
        +df: Any,
         classification_col: str = 'CLASS_FLAG'
         )
 
-## read_lithologies()
+#### read_lithologies()
     w4h.read_lithologies(
        *lith_file: Any | None = None,
         interp_col: str = 'LITHOLOGY',
@@ -191,7 +192,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## merge_lithologies()
+#### merge_lithologies()
     w4h.merge_lithologies(
        +df: Any,
        +targinterps_df: Any,
@@ -199,8 +200,8 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         target_class: str = 'bool'
         )
 
-# Raster Analysis
-## align_raster()
+## Raster Analysis
+#### align_raster()
     w4h.align_rasters(
        +grids_unaligned: Any,
        +modelgrid: Any,
@@ -208,7 +209,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## get_drift_thick()
+#### get_drift_thick()
     w4h.get_drift_thick(
        +surface: Any,
        +bedrock: Any,
@@ -217,7 +218,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## sample_raster_points()
+#### sample_raster_points()
     w4h.sample_raster_points(
        +raster: Any,
        +points_df: Any,
@@ -233,15 +234,15 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
 > - The derived drift thickness grid
 > - The derived layer thigkness grid
 
-# Model Layer Calculations
-## get_layer_depths()
+## Model Layer Calculations
+#### get_layer_depths()
     w4h.get_layer_depths(
        +well_metadata: Any,
         no_layers: int = 9,
         ...
         ) 
 
-## layer_target_thick()
+#### layer_target_thick()
     w4h.layer_target_thick(
        +df: Any,
         layers: int = 9,
@@ -253,7 +254,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         ...
         )
 
-## layer_interp()
+#### layer_interp()
     w4h.layer_interp(
        +points: Any,
        +grid: xr.DataArray or xr.DataSet,
@@ -271,7 +272,7 @@ file_setup() takes the inputs for the data files, checks the filepaths, and can 
         **kwargs: scipy.interpolate kwargs determined by method argument
         )
 
-## export_grids()
+#### export_grids()
     w4h.export_grids(
        +grid_data: Any,
         out_path: Any,
