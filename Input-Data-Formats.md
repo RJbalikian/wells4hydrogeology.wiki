@@ -87,6 +87,13 @@ The following rasters files/grids are needed for this package:
 Data is read in using the [rioxarray.open_rasterio()](https://corteva.github.io/rioxarray/html/rioxarray.html#rioxarray-open-rasterio) function, which uses [rasterio.open()](https://rasterio.readthedocs.io/en/stable/api/rasterio.html#rasterio.open) to open a raster file as a xarray.DataSet or xarray.DataArray (or a list of xarray.Datasets, see [rasterio.open()](https://rasterio.readthedocs.io/en/stable/api/rasterio.html#rasterio.open)). rasterio in turn uses GDAL, which claims to support the file formats listed [here](https://gdal.org/drivers/raster/index.html).
 
 # Study Area Files
+The study area is read in using the [geopandas](https://geopandas.org/en/stable/) python package. Specifically, the [geopandas.read_file()](https://geopandas.org/en/stable/docs/reference/api/geopandas.read_file.html#geopandas.read_file) function is used to read geospatial data into a [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/geodataframe.html). The [geopandas.read_file()](https://geopandas.org/en/stable/docs/reference/api/geopandas.read_file.html#geopandas.read_file) function uses [fiona.open()](https://fiona.readthedocs.io/en/stable/fiona.html#fiona.open) to open the geospatial files and insert their geometry into a [geopandas.GeoDataFrame](https://geopandas.org/en/stable/docs/reference/geodataframe.html). Fiona, in turn, also uses GDAL drivers, and supports the file formats listed [here](https://github.com/Toblerity/Fiona/blob/master/fiona/drvsupport.py).
+
+This will be converted to the Coordinate Reference System (CRS) of your choosing using [geopandas.GeoDataFrame.to_crs()](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_crs.html), which uses any CRS format accepted by [pyproj](https://pyproj4.github.io/pyproj/stable/api/crs/crs.html#pyproj.crs.CRS.from_user_input).
+
+`import geopandas as gpd
+`study_area = gpd.read_file(study_area_filepath)
+`studyAreaIN.to_crs(study_area_crs, inplace=True)
 
 # Dictionary Files
 
