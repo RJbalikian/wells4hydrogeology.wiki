@@ -1,3 +1,7 @@
+# Example code
+
+#Example using w4h.run() with all data and files preformatted for the defaults accepted for each intermediate function
+
 ```python
 import w4h
 
