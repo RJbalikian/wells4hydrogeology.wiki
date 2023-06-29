@@ -3,7 +3,7 @@ For each of the input files, the following formatting should be taken into consi
 
 # Well Data
 **Well Intervals with Descriptions: well_data**
-A file or files that can be read by pandas.read_csv() should have the following data and columns:
+A file or files that can be read by pandas.read_csv() should have the following data and columns (the columns can be named whatever you like, but the column names will need to be specified in the appropriate function calls):
 - Unique well ID: Unique identifying name or number for each well (e.g., [API Number](https://en.wikipedia.org/wiki/API_well_number))
 - Top: the depth (or elevation) at the top of the well interval in each row
 - Bottom: the depth (or elevation) at the bottom of the well interval in each row
