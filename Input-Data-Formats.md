@@ -18,6 +18,8 @@ This file (or another metadata file) should have the following metadata:
 # Examples: 
 Examples of different file/column/field organization are shown below. The first line of each table is the field names, and the following lines have example data.
 
+
+
 ## Separate data file and metadata file
 Data (i.e., the descriptions for each well interval) and metadata (the well location) are contained in separate files
 **Well Data File**
@@ -50,6 +52,9 @@ Data (i.e., the descriptions for each well interval) and metadata (the well loca
 * LONGITUDE: X coordinate of well (all rows are known to be EPSG:4269)
 * ELEVATION_FT: Z coordinate of well (feet above sea level)
 * ...: other potential columns (as desired, not needed)
+
+
+
 
 ## Single data file for both well data and metadata
 **Well Data File**
