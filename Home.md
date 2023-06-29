@@ -22,7 +22,7 @@ First, collect the files you will need to process all the data
 ## Decide parameters
 Using the w4h.run() function allows most of the steps to be automated. However, you will still need to input parameters. All parameters for all modules and functions are unique (some functions require the same input parameters as others, so the parameter names may overlap in that case). Because they are unique, you can input any parameter into the w4h.run() function, and it will be used in the proper function.
 
-See the [API Documentation](https://rjbalikian.github.io/wells4hydrogeology/main.html) for more information on possible parameters.
+See the [API Documentation for w4h.run()](https://rjbalikian.github.io/wells4hydrogeology/core.html#w4h.core.run) more information on possible parameters.
 
 ## Call function
 When you call the w4h.run() function, the workflow of how functions and their parameters are called is laid out in detail and in order [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters). An example is included below:
