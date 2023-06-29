@@ -8,6 +8,7 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
 ## Read Data Inputs
 #### file_setup()
 file_setup() takes the inputs for the data files, checks the filepaths, and can get the most recent version of a file if multiple are located in a directory (if directory is specified)
+
     w4h.file_setup(
        *well_data: str or pathlib.PurePath(),
        *metadata: str, pathlib.PurePath(), or None = None,
