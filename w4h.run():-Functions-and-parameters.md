@@ -2,9 +2,11 @@
 The following functions and parameters are used in the w4h.run() workflow. These are also independent functions that can be run by themselves.
 
 For w4h.run(), parameters with an asterisk (*) are required (see [here](https://rjbalikian.github.io/wells4hydrogeology/core.html) for more details), parameters with no asterisk can optionally be specified and will be used in w4h.run() if specified. Parameters with a plus sign (+) next to them are read in using the outputs from functions run previously in w4h.run(). The order of the functions here generally follows the order of the w4h.run() workflow
+# Workflow
 
-# Input 
-## file_setup()    
+#Input Data
+## file_setup()
+file_setup() takes the inputs for the data files, checks the filepaths, and can get the most recent version of a file if multiple are located in a directory (if directory is specified)
     w4h.file_setup(
        *well_data: str or pathlib.PurePath(),
        *metadata: str, pathlib.PurePath(), or None = None,
@@ -28,7 +30,8 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
 ## define_dtypes()
     w4h.define_dtypes(
       +*undefined_df: pd.DataFrame,
-        datatypes: dict, str, pathlib.PurePath, or None = None
+        datatypes: dict, str, pathlib.PurePath, or None = None,
+        ...
         )
 > NOTE: define_dtypes() is repeated for both the well_data and well_metadata file, so this should be one file or dictionary containing datatypes for both datasets
 
@@ -36,6 +39,7 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
     w4h.read_study_area(
         study_area_path: str or pathlib.Path
         study_area_crs: str = 'EPSG:4269',
+        ...
         )
 
 ## read_grid()
@@ -47,6 +51,7 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
        +study_area: Any | None = None,
         study_area_crs: Any | None = None,
         grid_crs: Any | None = None,
+        ...,
         **kwargs: Any
         )
 > NOTE: read_grid() is used for the model grid, surface elevation, and bedrock elevation
@@ -59,29 +64,69 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
         zcol: str = 'ELEV_FT',
         input_coords_crs: str = 'EPSG:4269',
         use_z: bool = False
+        ...
         )
 ## clip_gdf2study_area()
-    w4h.clip_gdf2study_area
-
+    w4h.clip_gdf2study_area(
+       +study_area: Any,
+       +gdf: Any,
+        input_coords_crs: str = 'EPSG:4269',
+        ...
+        )
+    
 # Clean Data
 ## remove_nonlocated()
-    w4h.remove_nonlocated
-
+    w4h.remove_nonlocated(
+       +df: Any,
+       +metadata_df: Any,
+       ...
+        )
+    
 ## remove_no_topo()
-    w4h.remove_no_topo
+    w4h.remove_no_topo(
+        +df: Any,
+        zcol: str = 'ELEV_FT',
+        no_data_val: str = '',
+        ...
+        )
 
-## drop_no_depth()
-    w4h.drop_no_depth
+## remove_no_depth()
+    w4h.remove_no_depth(
+       +df: Any,
+        top_col: str = 'TOP',
+        bottom_col: str = 'BOTTOM',
+        no_data_val: str = '',
+        ...
+        )
 
-## drop_bad_depth()
-    w4h.drop_bad_depth
-
-## drop_no_formation()
-    w4h.drop_no_formation
+## remove_bad_depth()
+    w4h.remove_bad_depth(
+       +df: Any,
+        top_col: str = 'TOP',
+        bottom_col: str = 'BOTTOM',
+        depth_type: str = 'depth',
+        ...
+        )
+    
+## remove_no_formation()
+    w4h.remove_no_formation(
+       +df: Any,
+        description_col: str = 'FORMATION',
+        no_data_val: str = '',
+        ...
+        )
 
 # Classify Data
 ## get_search_terms()
-    w4h.get_search_terms
+    w4h.get_search_terms(
+       *spec_path: str = str(repoDir) + '/resources/',
+        spec_glob_pattern: str = '*SearchTerms-Specific*',
+        start_path: Any | None = None,
+        start_glob_pattern: str = '*SearchTerms-Start*',
+        wildcard_path: Any | None = None,
+        wildcard_glob_pattern: str = '*SearchTerms-Wildcard',
+        ...
+        )
 
 ## read_dictionary_terms()
     w4h.read_dictionary_terms
@@ -91,59 +136,150 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
 > - once for wildcard terms
 
 ## specific_define()
-    w4h.specific_define()
+    w4h.specific_define(
+   +df: Any,
+   +terms_df: Any,
+    description_col: str = 'FORMATION',
+    terms_col: str = 'DESCRIPTION',
+    ...
+    )
 
 ## start_define()
-    w4h.split_defined
-    w4h.start_define
-    w4h.remerge_data
+    w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
+    w4h.start_define(
+       +df: Any,
+       +terms_df: Any,
+        description_col: str = 'FORMATION',
+        terms_col: str = 'DESCRIPTION',
+        ...
+        )
+    w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
 ## wildcard_define()
-    w4h.split_defined
-    w4h.wildcard_define
-    w4h.remerge_data
+    w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
+    w4h.wildcard_define(
+       +df: Any,
+       +terms_df: Any,
+        description_col: str = 'FORMATION',
+        terms_col: str = 'DESCRIPTION',
+        ...
+        )
+    w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
 ## depth_define()
-    w4h.split_defined
-    w4h.depth_define
-    w4h.remerge_data
+    w4h.split_defined(+df: Any, classification_col: str = 'CLASS_FLAG', ...)
+    w4h.depth_define(
+       +dfIN: Any,
+        top_col: str = 'TOP',
+        thresh: float = 550,
+        ...
+        )
+    w4h.remerge_data(+classifieddf: Any, +searchdf: Any)
 
 ## fill_unclassified()
-    w4h.fill_unclassified
+    w4h.fill_unclassified(
+       +df: Any,
+        classification_col: str = 'CLASS_FLAG'
+        )
 
 ## read_lithologies()
-    w4h.read_lithologies
+    w4h.read_lithologies(
+       *lith_file: Any | None = None,
+        interp_col: str = 'LITHOLOGY',
+        target_col: str = 'CODE',
+        use_cols: Any | None = None,
+        ...
+        )
 
 ## merge_lithologies()
-    w4h.merge_lithologies
+    w4h.merge_lithologies(
+       +df: Any,
+       +targinterps_df: Any,
+        target_col: str = 'TARGET',
+        target_class: str = 'bool'
+        )
 
 # Raster Analysis
 ## align_raster()
-    w4h.align_rasters
+    w4h.align_rasters(
+       +grids_unaligned: Any,
+       +modelgrid: Any,
+        no_data_val: int = 0,
+        ...
+        )
 
 ## get_drift_thick()
-    w4h.get_drift_thick
+    w4h.get_drift_thick(
+       +surface: Any,
+       +bedrock: Any,
+       *layers: int = 9,
+        plot: bool = False,
+        ...
+        )
 
 ## sample_raster_points()
-    w4h.sample_raster_points
-> NOTE: sample_raster_points() is run 4 times to sample:
+    w4h.sample_raster_points(
+       +raster: Any,
+       +points_df: Any,
+        xcol: str = 'LONGITUDE',
+        ycol: str = 'LATITUDE',
+        new_col: str = 'SAMPLED',
+        ...
+        )
+    
+> NOTE: sample_raster_points() is run 4 times to sample the following grids at each well location:
 > - The bedrock grid
 > - The surface grid
 > - The derived drift thickness grid
 > - The derived layer thigkness grid
 
-
 # Model Layer Calculations
 ## get_layer_depths()
-    w4h.get_layer_depths
+    w4h.get_layer_depths(
+       +well_metadata: Any,
+        no_layers: int = 9,
+        ...
+        ) 
 
 ## layer_target_thick()
-    w4h.layer_target_thick
+    w4h.layer_target_thick(
+       +df: Any,
+        layers: int = 9,
+        export_dir: Any | None = None,
+        return_all: bool = False,
+        outfile_prefix: str = '',
+        depth_top_col: str = 'TOP',
+        depth_bot_col: str = 'BOTTOM',
+        ...
+        )
 
 ## layer_interp()
-    w4h.layer_interp
+    w4h.layer_interp(
+       +points: Any,
+       +grid: xr.DataArray or xr.DataSet,
+        layers: Any | None = None,
+        method: str = 'nearest',
+        return_type: str = 'dataarray',
+        export_dir: Any | None = None,
+       +targetcol: str = 'TARG_THICK_PER',
+       +lyrcol: str = 'LAYER',
+        xcol: Any | None = None,
+        ycol: Any | None = None,
+        xcoord: str = 'x',
+        ycoord: str = 'y',
+        ...,
+        **kwargs: scipy.interpolate kwargs determined by method argument
+        )
 
 ## export_grids()
-    w4h.export_grids
+    w4h.export_grids(
+       +grid_data: Any,
+        out_path: Any,
+        file_id: str = '',
+        filetype: str = 'tif',
+        variable_sep: bool = True,
+        date_stamp: bool = True,
+        ...
+        )
 
 > NOTE: the w4h.run() function returns a tuple (point_data, grid_data)
