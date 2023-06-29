@@ -98,5 +98,20 @@ studyAreaIN.to_crs(study_area_crs, inplace=True)
 ```
 
 # Dictionary Files
+**File(s) with descriptions in one column, and a lithological classification in another column**
+A file or files that can be read by pandas.read_csv() should have at least the following data and columns (the columns can be named whatever you like, but the column names will need to be specified in the appropriate function calls):
+- Description: geological descriptions that match all or parts of descriptions in the main well_data file.
+  - These descriptions may be used for either exact matches with the well_data descriptions, a match of an initial substring, or a match of a substring anywhere in the well_data description
+- Lithology: the lithology of the geologic description to be matched, narrowed down to a handful of useful (hydrogeologically or otherwise) categories
+  - For example, a description of "blue dolomite" could be Bedrock; a description of "coarse sand w/gravel" could be "Sand and Gravel"
+- Definition Type: a column containing either 'exact', 'start', 'substring'/'wildcard', or 'all' specifying what type of match should be attempted [currently not implemented] 
+  - If more than one type of match specified, will search in order: exact, starting, wildcard.
+
+> NOTE: These descriptions should match whatever is in your well_data file, even if there are typos. For example, if your well database contains a description "course gravvel", you will probably want that to register as something like "gravel." So, unless you plan to change the source database, you will want that incorrectly spelled description in your dictionary
 
 # Lithology File
+**File with lithology in one column, and a target code in another column**
+A file or files that can be read by pandas.read_csv() should have at least the following data and columns (the columns can be named whatever you like, but the column names will need to be specified in the appropriate function calls):
+- Lithology: One row for each of the lithological classifications specified in your dictionary file(s)
+- Target Code: some indicator (boolean or otherwise) as to whether each lithological class fits the target of interest
+  - There are likely many ways to do this. The advantage of using a boolean or 0/1 scale is that you can calculate/interpolate it along a numerical scale in later steps
