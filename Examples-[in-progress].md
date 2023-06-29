@@ -1,6 +1,14 @@
 # Example code
 
-#Example using w4h.run() with all data and files preformatted for the defaults accepted for each intermediate function
+Example using w4h.run() with all data and files preformatted either for the defaults accepted for each intermediate function (see [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters)) or with the parameters as specified in the w4h.run() function in the snippet below.
+
+In this case it is worth pointing out:
+* The well_data parameter is for a directory that contains both the well_data file and the well_metadata file
+  * The pattern that the code will search for each file is specified in data_filename and metadata_filename
+  * The asterisks indicate where there can be any characters can be present. It will find all filenames that fit that pattern.
+    * For example, a file called "Countywide_WELL_DESCRIPTION_DATA_2023-01-01.txt" would fit that pattern, but "WELL_DESCRIPTIONS.txt" would not
+  * data_filename and metadata_filename are parameters of the file_setup() function. It is accepted by the w4h.run() function, but then passed through to file_setup().
+    * This can be done with any parameters of any of the functions used in w4h.run() see [here](https://github.com/RJbalikian/wells4hydrogeology/wiki/w4h.run():-Functions-and-parameters) for all possible functions and parameters.
 
 ```python
 import w4h
@@ -35,9 +43,8 @@ targetPath = "/filepath/to/target/code/interpretations/Lithology_Interp_FineCoar
 procDir = "/path/to/directory/where/processed/data/will/be/exported/"
 
 w4h.run(well_data=dataDir,
-        well_data_cols=None, 
-        well_metadata=None, 
-        well_metadata_cols=None, 
+        data_filename='*WELL_DESCRIPTION_DATA*.txt', 
+        metadata_filename='*WELL_HEADER_DATA*.txt',
         layers=9,
         description_col='FORMATION', top_col='TOP', bottom_col='BOTTOM', depth_type='depth',
         study_area=studyAreaPath, xcol='LONGITUDE', ycol='LATITUDE', zcol='ELEVATION', idcol='API_NUMBER', output_crs='EPSG:4269',
