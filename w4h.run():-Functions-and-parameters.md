@@ -3,6 +3,69 @@ The following functions and parameters are used in the w4h.run() workflow. These
 
 For w4h.run(), parameters with an asterisk (*) are required (see [here](https://rjbalikian.github.io/wells4hydrogeology/core.html) for more details), parameters with no asterisk can optionally be specified and will be used in w4h.run() if specified. Parameters with a plus sign (+) next to them are read in using the outputs from functions run previously in w4h.run(). The order of the functions here generally follows the order of the w4h.run() workflow
 
+# Parameters
+w4h.run() uses all the parameters of the functions along the way. Many of these are outputs from previous functions, so should not be re-specified. Below are the parameters that can be set, their default values, and a short explanation comment. These may also be shown in the individual functions shown in the [Workflow](WORKFLOW) section.
+```python
+output = w4h.run(
+        well_data=path_to_sample_data_folder, #Since this is a directory, this is goingto look for the most recent file(s) that fit a pattern. By default, this searches for files exported from ISGS database
+        #well_data= well_dataPath #This commented out file does not seem to be working properly(can replace the previous line with this one if you have a good file)
+        #metadata #not used, but could be set equal to HeaderData file
+        study_area=studyArea, 
+        model_grid=modelGrid,
+        surf_elev_file=surfElev,
+        bedrock_elev_file=bedrockElev,
+        lith_dict=lithDict,
+        lith_dict_start=startLithDict,
+        lith_dict_wildcard=wildcardLithDict,
+        target_dict=targetDict,
+        layers=9, #Number of layers to use in output model
+        verbose=True, #Verbose also makes some plots plot
+        log=False, #Sends parameters and inputs to log file for keeping track of inputs with multiple runs
+        method='linear' #By default, if not specified, uses neareast neighbor
+        #Parameters below here are not needed, just included for completeness, default values shown
+        data_filename='*ISGS_DOWNHOLE_DATA*.txt', #Pattern of the filename of well_data file, if directory used for well_data
+        metadata_filename='*ISGS_HEADER*.txt',#Pattern of the filename of metadata file, if directory used for well_data
+        log_dir=None, #Directory in which to place the log file. If None, default to export_dir directory (which defaults to input directory if not specified)
+        data_cols=None, #Column Names to use when reading in well_data (list of strings)
+        metadata_cols=None, #Column Names to use when reading in metadata (list of strings), if applicable
+        well_key='API_NUMBER', #Column name of unique well identifier, throughout data (well_data, metadata, control points, etc.), if applicable
+        xcol='LONGITUDE',#Column name containing x coordinates of wells, throughout data (well_data, metadata, control points, etc.), if applicable
+        ycol='LATITUDE',#Column name containing y coordinates of wells, throughout data (well_data, metadata, control points, etc.), if applicable
+        zcol='ELEVATION',#Column name containing z coordinates of wells, throughout data (well_data, metadata, control points, etc.), if applicable
+        top_col='TOP', #Column name containing depth (or elevation, not yet supported) of top of well interval being described
+        bottom_col='BOTTOM', #Column name containing depth (or elevation, not yet supported) of bottom of well interval being described
+        depth_type='depth', #Type of depth used for top_col/bottom_col (either 'depth' or 'elevation', but currently only 'depth' supported)
+        encoding='latin-1', #Encoding of input file
+        study_area_crs='EPSG:4269', #Can be whatever, this is what the study area will be projected to after it is read in (needs CRS to read in)
+        no_data_val_grid=0, #No Data value to use for gridded datasets
+        no_data_val_table='', #No data value for tables. np.nan will replace this value to make cleaning data easier.
+        use_service=False, #currently, only partially supports wms (almost wcs) and needs other inputs if used, for reading surface elevation from service
+        grid_crs=None, #If grid_crs='ISWS', can be used to specify that the ISWS Lambert crs is being used (which is included in package). Otherwise/additionally, is used to project any input grids to specified CRS
+        df_control=None, #(Geo)DataFrame or string/pathlib filepath to file containing control points
+        controlpoints_crs='EPSG:4269', #Input CRS of control points
+        description_col='FORMATION', #Name of column containing geologic descriptions. Must be the same for all applicable files (e.g., well_data, dictionaries, control points)
+        input_coords_crs='EPSG:4269', #CRS of input coordinates for use when converting columns in Dataframe to geometry's in GeoDataFrame
+        use_z=False, #Whether to include the z coordinate in the GeoDataFrame geometry column
+        spec_glob_pattern='*SearchTerms-Specific*', #Only used if lith_dict is directory, then uses this to search for dictionary with exact matches
+        start_glob_pattern='*SearchTerms-Start*', #Only used if lith_dict_start is directory, then uses this to search for dictionary with starting susbtring matches
+        wildcard_glob_pattern='*SearchTerms-Wildcard*', #Only used if lith_dict_wildcard is directory, then uses this to search for dictionary with wildcard susbtring matches
+        id_col='ID', #Name of index column in dictionary files, to help with indexing (not necessary)
+        search_col='DESCRIPTION', #Column name to use as dictionary terms for matching, should be the same for all dictionaries and the content of the column is used to match description_col defined above. Will be renamed to "DESCRIPTION" after reading in
+        definition_col='LITHOLOGY',#Column name to use as dictionary terms for their lithology, should be the same for all dictionaries and the content of the column is used to match description_col defined above. Will be renamed to "LITHOLOGY" after reading in
+        class_flag_col='CLASS_FLAG', #Name of column containing classification flag for use when matching terms, if applicable
+        rem_extra_cols=True, #Removes extra columns from dictionary files that aren't needed
+        terms_col='DESCRIPTION', #Column name to use as dictionary terms for matching, should be the same for all dictionaries and the content of the column is used to match description_col defined above.
+        thresh=550, #Depth threshold to define all depths greater than this value as bedrock
+        use_cols=None, #Which columns to keep when reading the file with lithology/taget (list of string column names)
+        return_all=False, #Whether to return a dataframe containing all the input information, or just one with the vital information
+        export_dir=None, #Directory to save output files. If None, will export files to same directory as well_data
+        outfile_prefix='',#Prefix to use for output csv files for data from each layer
+        method='nearest', #Interpolotion method to use, from scipy.interpolate. See API Documentation for options
+        return_type='dataarray', #In layer_interp(), whether to return an xarray.DataArray or xarray.Dataset Should be either 'dataaray' or 'da' (for xarray.DataArray) or 'dataset' or 'ds'for xarray.Dataset.
+        )
+```
+
+
 # Workflow
 
 ## Read Data Inputs
