@@ -7,13 +7,12 @@ For w4h.run(), parameters with an asterisk (*) are required (see [here](https://
 w4h.run() uses all the parameters of the functions along the way. Many of these are outputs from previous functions, so should not be re-specified. Below are the parameters that can be set, their default values, and a short explanation comment. These may also be shown in the individual functions shown in the [Workflow](WORKFLOW) section.
 ```python
 output = w4h.run(
-        well_data=path_to_sample_data_folder, #Since this is a directory, this is goingto look for the most recent file(s) that fit a pattern. By default, this searches for files exported from ISGS database
-        #well_data= well_dataPath #This commented out file does not seem to be working properly(can replace the previous line with this one if you have a good file)
-        #metadata #not used, but could be set equal to HeaderData file
+        well_data, #Only three required inputs
+        surf_elev_grid,
+        bedrock_elev_grid,
+        model_grid=None,
+        metadata=None, #None indicates either that it is not used, or if well_data is a directory, may be file in dir specified by metadata_filename
         study_area=studyArea, 
-        model_grid=modelGrid,
-        surf_elev_file=surfElev,
-        bedrock_elev_file=bedrockElev,
         lith_dict=lithDict,
         lith_dict_start=startLithDict,
         lith_dict_wildcard=wildcardLithDict,
@@ -22,7 +21,6 @@ output = w4h.run(
         verbose=True, #Verbose also makes some plots plot
         log=False, #Sends parameters and inputs to log file for keeping track of inputs with multiple runs
         method='linear' #By default, if not specified, uses neareast neighbor
-        #Parameters below here are not needed, just included for completeness, default values shown
         data_filename='*ISGS_DOWNHOLE_DATA*.txt', #Pattern of the filename of well_data file, if directory used for well_data
         metadata_filename='*ISGS_HEADER*.txt',#Pattern of the filename of metadata file, if directory used for well_data
         log_dir=None, #Directory in which to place the log file. If None, default to export_dir directory (which defaults to input directory if not specified)
