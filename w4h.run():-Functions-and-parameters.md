@@ -4,7 +4,7 @@ The following functions and parameters are used in the w4h.run() workflow. These
 For w4h.run(), parameters with an asterisk (*) are required (see [here](https://rjbalikian.github.io/wells4hydrogeology/core.html) for more details), parameters with no asterisk can optionally be specified and will be used in w4h.run() if specified. Parameters with a plus sign (+) next to them are read in using the outputs from functions run previously in w4h.run(). The order of the functions here generally follows the order of the w4h.run() workflow
 
 # Parameters
-w4h.run() uses all the parameters of the functions along the way. Many of these are outputs from previous functions, so should not be re-specified. Below are the parameters that can be set, their default values, and a short explanation comment. These may also be shown in the individual functions shown in the [Workflow](#Workflow) section.
+w4h.run() uses all the parameters of the functions along the way. Many of these are outputs from previous functions, so should not be re-specified. Below are the parameters that can be set, their default values, and a short explanation comment. These may also be shown in the individual functions shown in the [Workflow](#workflow) section.
 ```python
 output = w4h.run(
         well_data, #Only three required inputs
