@@ -1,5 +1,5 @@
 # Introduction
-w4h.run() is the fastest way to utilize the codes, algorithms and resources in the w4h package. This will run a predefined set of code to carry out the basic analysis needed to go from input files to n-layer outputs of hydrogeologic data. To see what exactly is going on "under the hood", it is recommended to run with `verbose=True` as one of the parameters. The exact functions are also listed out on this page, beginning with the [Workflow](#workflow) section.
+w4h.run() is the fastest way to utilize the codes, algorithms, and resources in the w4h package. This will run a predefined set of code to carry out the analysis needed to go from input files to n-layer outputs of hydrogeologic data. To see what exactly is going on "under the hood", it is recommended to run with `verbose=True` as one of the parameters. The exact functions are also listed out on this page, beginning with the [Workflow](#workflow) section.
 
 The following functions and parameters are used in the w4h.run() workflow. These are also independent functions that can be run by themselves.
 
