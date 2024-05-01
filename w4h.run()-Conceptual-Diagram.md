@@ -8,7 +8,6 @@ flowchart TD
 
     sampleGrid['Sample Grid Points']
     SAData['Study Area']
-    alignRasters['Coregister/Align Raster Data']
 
 
     subgraph w4h
@@ -34,19 +33,19 @@ flowchart TD
         SAInput[("Input\nread_study_area()")]---->SAData
         SAData-.->clipData
     end
+    
+    subgraph MG['Model Grid']
+        direction TB
+        MGIN[('Input')]---->MGReproj['Reproject as needed']
+        MGReproj-.->clipData-.-> alignRasters['Coregister/Align Raster Data']
+        MGReproj-.->alignRasters
+    end
 
     subgraph SE['Surf. Elev.']
         direction TB
         SEIN[('Input')]---->SEReproj['Reproject as needed']
         SEReproj-.->clipData -.-> alignRasters
         SEReproj-.->alignRasters
-    end
-    
-    subgraph MG['Model Grid']
-        direction TB
-        MGIN[('Input')]---->MGReproj['Reproject as needed']
-        MGReproj-.->clipData-.-> alignRasters
-        MGReproj-.->alignRasters
     end
 
 
@@ -89,9 +88,10 @@ flowchart TD
         targetThick["Calculate Thickness of target material per layer"]
         targetInterpolate["Interpolate Thickness of target material at well points to layer rasters"]
 
+        getThick --> layerThick
+
         layerThick -->targetThick
         targetThick-->targetInterpolate
-        rasterData--------->targetInterpolate
     end
 
     subgraph export['Export']
